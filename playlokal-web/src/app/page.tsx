@@ -12,6 +12,7 @@ export default function Register() {
   const [heightCm, setHeightCm] = useState("");
   const [feet, setFeet] = useState("");
   const [inches, setInches] = useState("");
+  const [address, setAddress] = useState("");
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -25,7 +26,8 @@ export default function Register() {
       heightUnit,
       heightCm,
       feet,
-      inches
+      inches,
+      address
     });
   };
 
@@ -298,6 +300,25 @@ export default function Register() {
             )}
                 
           </div>
+
+          <div>
+              <label
+                htmlFor="address"
+                className="block text-sm font-medium text-gray-700"
+              >
+                Home Address
+              </label>
+              <input
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                id="address"
+                name="address"
+                type="address"
+                required
+                className="mt-1 appearance-none rounded-lg relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                placeholder="123 Sampaguita Street, Barangay 123"
+              />
+            </div>
 
           <button
             type="submit"
