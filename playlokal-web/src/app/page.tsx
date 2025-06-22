@@ -13,6 +13,7 @@ export default function Register() {
   const [feet, setFeet] = useState("");
   const [inches, setInches] = useState("");
   const [address, setAddress] = useState("");
+  const [socials, setSocials] = useState("");
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -27,7 +28,8 @@ export default function Register() {
       heightCm,
       feet,
       inches,
-      address
+      address,
+      socials
     });
   };
 
@@ -218,107 +220,124 @@ export default function Register() {
               </label>
               <div className="flex space-x-4">
                 <label className="inline-flex items-center">
-                    <input
-                        value="metric"
-                        name="heightUnit"
-                        type="radio"
-                        onChange={(e) => setHeightUnit(e.target.value)}
-                        required
-                        className="form-radio text-blue-600"
-                        checked={heightUnit === 'metric'}
-                    />
-                    <span className="ml-2 text-gray-800">Metric (cm)</span>
+                  <input
+                    value="metric"
+                    name="heightUnit"
+                    type="radio"
+                    onChange={(e) => setHeightUnit(e.target.value)}
+                    required
+                    className="form-radio text-blue-600"
+                    checked={heightUnit === "metric"}
+                  />
+                  <span className="ml-2 text-gray-800">Metric (cm)</span>
                 </label>
                 <label className="inline-flex items-center">
-                    <input
-                        value="imperial"
-                        name="heightUnit"
-                        type="radio"
-                        onChange={(e) => setHeightUnit(e.target.value)}
-                        required
-                        className="form-radio text-blue-600"
-                        checked={heightUnit === 'imperial'}
-                    />
-                    <span className="ml-2 text-gray-800">Imperial (ft/in)</span>
+                  <input
+                    value="imperial"
+                    name="heightUnit"
+                    type="radio"
+                    onChange={(e) => setHeightUnit(e.target.value)}
+                    required
+                    className="form-radio text-blue-600"
+                    checked={heightUnit === "imperial"}
+                  />
+                  <span className="ml-2 text-gray-800">Imperial (ft/in)</span>
                 </label>
               </div>
-              
             </div>
 
-            {heightUnit === 'metric' ? (
-                <div>
-                    <label
-                        htmlFor="heightCm"
-                        className="block text-sm font-medium text-gray-700"
-                    >
-                        Height (cm)
-                    </label>
-                    <input
-                        value={heightCm}
-                        name="heightCm"
-                        type="number"
-                        onChange={(e) => setHeightCm(e.target.value)}
-                        required
-                        className="mt-1 appearance-none rounded-lg relative block w-full px-3 py-2 border border-gray-300 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
-                        placeholder="e.g 175"
-                    />
-                </div>
+            {heightUnit === "metric" ? (
+              <div>
+                <label
+                  htmlFor="heightCm"
+                  className="block text-sm font-medium text-gray-700"
+                >
+                  Height (cm)
+                </label>
+                <input
+                  value={heightCm}
+                  name="heightCm"
+                  type="number"
+                  onChange={(e) => setHeightCm(e.target.value)}
+                  required
+                  className="mt-1 appearance-none rounded-lg relative block w-full px-3 py-2 border border-gray-300 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                  placeholder="e.g 175"
+                />
+              </div>
             ) : (
-                <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Height
-                    </label>
-                    <div className="flex space-x-2">
-                    <select
-                        value={feet}
-                        onChange={(e) => setFeet(e.target.value)}
-                        className="block w-1/2 rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:border-blue-500 focus:ring-blue-500"
-                        required
-                    >
-                        <option value="">Feet</option>
-                        {[...Array(8)].map((_, i) => (
-                        <option key={i + 1} value={i + 1}>
-                            {i + 1} ft
-                        </option>
-                        ))}
-                    </select>
-                    <select
-                        value={inches}
-                        onChange={(e) => setInches(e.target.value)}
-                        className="block w-1/2 rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:border-blue-500 focus:ring-blue-500"
-                        required
-                    >
-                        <option value="">Inches</option>
-                        {[...Array(12)].map((_, i) => (
-                        <option key={i} value={i}>
-                            {i} in
-                        </option>
-                        ))}
-                    </select>
-                    </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Height
+                </label>
+                <div className="flex space-x-2">
+                  <select
+                    value={feet}
+                    onChange={(e) => setFeet(e.target.value)}
+                    className="block w-1/2 rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:border-blue-500 focus:ring-blue-500"
+                    required
+                  >
+                    <option value="">Feet</option>
+                    {[...Array(8)].map((_, i) => (
+                      <option key={i + 1} value={i + 1}>
+                        {i + 1} ft
+                      </option>
+                    ))}
+                  </select>
+                  <select
+                    value={inches}
+                    onChange={(e) => setInches(e.target.value)}
+                    className="block w-1/2 rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:border-blue-500 focus:ring-blue-500"
+                    required
+                  >
+                    <option value="">Inches</option>
+                    {[...Array(12)].map((_, i) => (
+                      <option key={i} value={i}>
+                        {i} in
+                      </option>
+                    ))}
+                  </select>
                 </div>
+              </div>
             )}
-                
           </div>
 
           <div>
-              <label
-                htmlFor="address"
-                className="block text-sm font-medium text-gray-700"
-              >
-                Home Address
-              </label>
-              <input
-                value={address}
-                onChange={(e) => setAddress(e.target.value)}
-                id="address"
-                name="address"
-                type="address"
-                required
-                className="mt-1 appearance-none rounded-lg relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
-                placeholder="123 Sampaguita Street, Barangay 123"
-              />
-            </div>
+            <label
+              htmlFor="address"
+              className="block text-sm font-medium text-gray-700"
+            >
+              Home Address
+            </label>
+            <input
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
+              id="address"
+              name="address"
+              type="address"
+              required
+              className="mt-1 appearance-none rounded-lg relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+              placeholder="123 Sampaguita Street, Barangay 123"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="socials"
+              className="block text-sm font-medium text-gray-700"
+            >
+              Facebook or Instagram Link
+            </label>
+            <input
+              value={socials}
+              onChange={(e) => setSocials(e.target.value)}
+              id="socials"
+              name="socials"
+              type="link"
+              required
+              className="mt-1 appearance-none rounded-lg relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+              placeholder="https://www.facebook.com/john.doe"
+            />
+          </div>
 
           <button
             type="submit"
