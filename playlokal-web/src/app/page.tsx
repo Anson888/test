@@ -14,6 +14,7 @@ export default function Register() {
   const [inches, setInches] = useState("");
   const [address, setAddress] = useState("");
   const [socials, setSocials] = useState("");
+  const [foundOut, setFoundOut] = useState("");
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -29,7 +30,8 @@ export default function Register() {
       feet,
       inches,
       address,
-      socials
+      socials,
+      foundOut,
     });
   };
 
@@ -337,6 +339,29 @@ export default function Register() {
               className="mt-1 appearance-none rounded-lg relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
               placeholder="https://www.facebook.com/john.doe"
             />
+          </div>
+
+          <div>
+            <label
+              htmlFor="foundOut"
+              className="block text-sm font-medium text-gray-700"
+            >
+              How did you find out about us:
+              <select
+                value={foundOut}
+                onChange={(e) => setFoundOut(e.target.value)}
+                id="foundOut"
+                name="foundOut"
+                required
+                className="mt-1 appearance-none rounded-lg relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+              >
+                <option value="Facebook">Facebook</option>
+                <option value="Google">Google</option>
+                <option value="Instagram">Instagram</option>
+                <option value="Referral">Referral</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
           </div>
 
           <button
