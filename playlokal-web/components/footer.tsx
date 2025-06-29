@@ -38,7 +38,7 @@ export default function Footer() {
                             <a href="/login">Login</a>
                         </li>
                         <li>
-                            <a href="/login">Membership and Registrations</a>
+                            <a href="/register">Membership and Registrations</a>
                         </li>
                         <li>
                             <a href="/login">Online Payments</a>
@@ -68,7 +68,7 @@ export default function Footer() {
                     </ul>
                 </div>
                 <div>
-                    <button className="bg-blue-500 text-white px-4 py-2 hover:bg-blue-600 rounded-3xl">
+                    <button className="bg-blue-500 text-white px-4 py-4 hover:bg-blue-600 rounded-3xl">
                         Book a Demo
                     </button>
                 </div>
