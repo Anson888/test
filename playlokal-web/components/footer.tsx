@@ -1,31 +1,32 @@
+import Link from 'next/link';
 import React from 'react';
 
 export default function Footer() {
     return (
         <footer className="bg-gray-800 text-white py-4">
             <div className="footer-container mx-auto px-2 flex flex-col md:flex-row items-center md:items-start justify-center md:justify-around gap-6">
-                <a href='/'>
+                <Link href='/'>
                     <img src="/PlayLokalLogo.avif" alt="PlayLokal Logo" className="h-max w-auto" />
-                </a>
+                </Link>
                 <div className="text-center md:text-left">
                     <h1 className='font-bold text-2xl mb-2 uppercase tracking-wide'>
                         Company
                     </h1>
                     <ul>
                         <li>
-                            <a href="/login">About Us</a>
+                            <Link href="/login">About Us</Link>
                         </li>
                         <li>
-                            <a href="/login">Mission & Vision</a>
+                            <Link href="/login">Mission & Vision</Link>
                         </li>
                         <li>
-                            <a href="/login">Privacy Policy</a>
+                            <Link href="/login">Privacy Policy</Link>
                         </li>
                         <li>
-                            <a href="/login">Terms and Conditions</a>
+                            <Link href="/login">Terms and Conditions</Link>
                         </li>
                         <li>
-                            <a href="/login">Contact Us</a>
+                            <Link href="/login">Contact Us</Link>
                         </li>
                     </ul>
                 </div>
@@ -35,19 +36,19 @@ export default function Footer() {
                     </h1>
                     <ul>
                         <li>
-                            <a href="/login">Login</a>
+                            <Link href="/login">Login</Link>
                         </li>
                         <li>
-                            <a href="/register">Membership and Registrations</a>
+                            <Link href="/register">Membership and Registrations</Link>
                         </li>
                         <li>
-                            <a href="/login">Online Payments</a>
+                            <Link href="/login">Online Payments</Link>
                         </li>
                         <li>
-                            <a href="/login">Scheduling</a>
+                            <Link href="/login">Scheduling</Link>
                         </li>
                         <li>
-                            <a href="/login">Community Insights</a>
+                            <Link href="/login">Community Insights</Link>
                         </li>
                     </ul>
                 </div>
@@ -57,19 +58,19 @@ export default function Footer() {
                     </h1>
                     <ul>
                         <li>
-                            <a href="/login">Video Tutorial</a>
+                            <Link href="/login">Video Tutorial</Link>
                         </li>
                         <li>
-                            <a href="/login">Help Center</a>
+                            <Link href="/login">Help Center</Link>
                         </li>
                         <li>
-                            <a href="/login">News</a>
+                            <Link href="/login">News</Link>
                         </li>
                     </ul>
                 </div>
                 <div>
                     <button className="bg-blue-500 text-white px-4 py-4 hover:bg-blue-600 rounded-3xl">
-                        Book a Demo
+                        Book LinkDemo
                     </button>
                 </div>
             </div>

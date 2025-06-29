@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import React from 'react';
 
 export default function Header() {
@@ -5,9 +6,9 @@ export default function Header() {
         <header className="bg-gray-800 text-white py-4">
             <div className='header-container mx-auto px-2 flex flex-row items-center justify-around'>
                 <div>
-                    <a href='/'>
+                    <Link href='/'>
                         <img src="/PlayLokalLogo.avif" alt="PlayLokal Logo" className="h-max w-auto" />
-                    </a>
+                    </Link>
                 </div>
                 <div>
                     <h1 className='font-bold text-2xl mb-2 uppercase tracking-wide'>
@@ -36,7 +37,7 @@ export default function Header() {
                 </div>
                 <div>
                     <h1 className='font-bold text-2xl mb-2 uppercase tracking-wide'>
-                        <a href='/login'>Login</a>
+                        <Link href='/login'>Login</Link>
                     </h1>
                 </div>
                 <div>
