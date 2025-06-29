@@ -1,0 +1,78 @@
+import React from 'react';
+
+export default function Footer() {
+    return (
+        <footer className="bg-gray-800 text-white py-4">
+            <div className='footer-container mx-auto px-2 flex flex-row items-center justify-around'>
+                <div>
+                    <img src="/PlayLokalLogo.avif" alt="PlayLokal Logo" className="h-8 w-auto" />
+                </div>
+                <div>
+                    <h1 className='font-bold text-2xl mb-2 uppercase tracking-wide'>
+                        Company
+                    </h1>
+                    <ul>
+                        <li>
+                            <a href="/login">About Us</a>
+                        </li>
+                        <li>
+                            <a href="/login">Mission & Vision</a>
+                        </li>
+                        <li>
+                            <a href="/login">Privacy Policy</a>
+                        </li>
+                        <li>
+                            <a href="/login">Terms and Conditions</a>
+                        </li>
+                        <li>
+                            <a href="/login">Contact Us</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h1 className='font-bold text-2xl mb-2 uppercase tracking-wide'>
+                        Features
+                    </h1>
+                    <ul>
+                        <li>
+                            <a href="/login">Login</a>
+                        </li>
+                        <li>
+                            <a href="/login">Membership and Registrations</a>
+                        </li>
+                        <li>
+                            <a href="/login">Online Payments</a>
+                        </li>
+                        <li>
+                            <a href="/login">Scheduling</a>
+                        </li>
+                        <li>
+                            <a href="/login">Community Insights</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h1 className='font-bold text-2xl mb-2 uppercase tracking-wide'>
+                        Learn
+                    </h1>
+                    <ul>
+                        <li>
+                            <a href="/login">Video Tutorial</a>
+                        </li>
+                        <li>
+                            <a href="/login">Help Center</a>
+                        </li>
+                        <li>
+                            <a href="/login">News</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <button className="bg-blue-500 text-white px-4 py-2 hover:bg-blue-600 rounded-3xl">
+                        Book a Demo
+                    </button>
+                </div>
+            </div>
+        </footer>
+    );
+}
