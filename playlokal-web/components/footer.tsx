@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import React from 'react';
 
 export default function Footer() {
@@ -6,7 +7,7 @@ export default function Footer() {
         <footer className="bg-gray-800 text-white py-4">
             <div className="footer-container mx-auto px-2 flex flex-col md:flex-row items-center md:items-start justify-center md:justify-around gap-6">
                 <Link href='/'>
-                    <img src="/PlayLokalLogo.avif" alt="PlayLokal Logo" className="h-max w-auto" />
+                    <Image src="/PlayLokalLogo.avif" alt="PlayLokal Logo" className="h-max w-auto" />
                 </Link>
                 <div className="text-center md:text-left">
                     <h1 className='font-bold text-2xl mb-2 uppercase tracking-wide'>

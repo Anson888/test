@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 
@@ -7,7 +8,7 @@ export default function Header() {
             <div className='header-container mx-auto px-2 flex flex-row items-center justify-around'>
                 <div>
                     <Link href='/'>
-                        <img src="/PlayLokalLogo.avif" alt="PlayLokal Logo" className="h-max w-auto" />
+                        <Image src="/PlayLokalLogo.avif" alt="PlayLokal Logo" className="h-max w-auto" />
                     </Link>
                 </div>
                 <div>
