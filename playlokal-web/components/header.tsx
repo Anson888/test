@@ -6,9 +6,9 @@ export default function Header() {
     return (
         <header className="bg-gray-800 text-white py-4">
             <div className='header-container mx-auto px-2 flex flex-row items-center justify-around'>
-                <div>
+                <div className='relative w-32 h-12'>
                     <Link href='/'>
-                        <Image src="/PlayLokalLogo.avif" alt="PlayLokal Logo" className="h-max w-auto" />
+                        <Image fill src="/PlayLokalLogo.avif" alt="PlayLokal Logo" className="h-max w-auto" />
                     </Link>
                 </div>
                 <div>

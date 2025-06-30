@@ -1,14 +1,16 @@
-import Link from 'next/link';
 import Image from 'next/image';
+import Link from 'next/link';
 import React from 'react';
 
 export default function Footer() {
     return (
         <footer className="bg-gray-800 text-white py-4">
             <div className="footer-container mx-auto px-2 flex flex-col md:flex-row items-center md:items-start justify-center md:justify-around gap-6">
-                <Link href='/'>
-                    <Image src="/PlayLokalLogo.avif" alt="PlayLokal Logo" className="h-max w-auto" />
-                </Link>
+                <div className='relative w-32 h-12'>
+                    <Link href='/'>
+                        <Image fill src="/PlayLokalLogo.avif" alt="PlayLokal Logo" className="h-max w-auto" />
+                    </Link>
+                </div>
                 <div className="text-center md:text-left">
                     <h1 className='font-bold text-2xl mb-2 uppercase tracking-wide'>
                         Company
@@ -71,7 +73,7 @@ export default function Footer() {
                 </div>
                 <div>
                     <button className="bg-blue-500 text-white px-4 py-4 hover:bg-blue-600 rounded-3xl">
-                        Book LinkDemo
+                        Book a Demo
                     </button>
                 </div>
             </div>
