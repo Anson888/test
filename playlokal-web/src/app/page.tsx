@@ -28,14 +28,18 @@ export default function Home() {
             <div className="flex flex-1 flex-col items-center justify-center">
               <Image width={1000} height={1000} src="/smartRegistration.avif" alt="Smart Registration" className="w-md h-auto" />
               <h2 className='text-[#F58426]'>Smart Registration</h2>
+              <p className='text-center text-[#063d86]'>Collect player data, signed waivers, and insights like retention—all in one seamless onboarding flow.</p>
             </div>
             <div className="flex flex-1 flex-col items-center justify-center">
               <Image width={1000} height={1000} src="/automatedPayments.avif" alt="Automated Payments" className="w-md h-auto" />
               <h2 className='text-[#F58426]'>Automated Payments</h2>
+              <p className='text-center text-[#063d86]'>Accept league fees via GCash or PayMaya.<br></br>
+                No more chasing, no more guesswork.</p>
             </div>
             <div className="flex flex-1 flex-col items-center justify-center">
               <Image width={1000} height={1000} src="/gameSchedulerAndStatsTracker.avif" alt="Game Scheduling & Stats Tracker" className="w-md h-auto" />
               <h2 className='text-[#F58426]'>Game Scheduling & Stats Tracker</h2>
+              <p className='text-center text-[#063d86]'>Create match schedules, manage rosters, and keep your community updated with real-time results.</p>
             </div>
           </div>
         </div>
