@@ -30,7 +30,9 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <Header />
-        {children}
+        <div className="items-center justify-items-center min-h-screen p-8 gap-16 ">
+          {children}
+        </div>
         <Footer />
       </body>
     </html>
