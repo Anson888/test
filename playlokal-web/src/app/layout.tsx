@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import Header from '../../components/header';
 import Footer from '../../components/footer';
+import { SessionProvider } from 'next-auth/react';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -29,9 +30,12 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <Header />
         <div className="items-center justify-items-center min-h-screen p-8 gap-16 ">
-          {children}
+          <SessionProvider>
+            <Header />
+
+            {children}
+          </SessionProvider>
         </div>
         <Footer />
       </body>
