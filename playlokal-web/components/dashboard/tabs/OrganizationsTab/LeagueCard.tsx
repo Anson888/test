@@ -5,6 +5,8 @@ interface LeagueCardProps {
     playerCount: number;
     status: 'active' | 'inactive' | 'completed';
     onSelect: (id: string) => void;
+    onScheduleGames?: (id: string) => void;
+    onViewSchedule?: (id: string) => void;
 }
 
 export default function LeagueCard({
@@ -13,7 +15,9 @@ export default function LeagueCard({
     teamCount = 0,
     playerCount = 0,
     status = 'active',
-    onSelect
+    onSelect,
+    onScheduleGames,
+    onViewSchedule
 }: LeagueCardProps) {
     const statusColors = {
         active: 'bg-green-100 text-green-800',
@@ -23,7 +27,7 @@ export default function LeagueCard({
 
     return (
         <div
-            onClick={() => onSelect(id)}
+            onClick={() => console.log(id)}
             className="border rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer">
             <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-3">
@@ -40,12 +44,37 @@ export default function LeagueCard({
                 </span>
             </div>
             <div className="mt-4 flex space-x-3">
-                <button className="text-sm text-blue-600 hover:text-blue-500">
+                <button
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        onSelect(id);
+                    }}
+                    className="text-sm text-blue-600 hover:text-blue-500"
+                >
                     View Details
                 </button>
-                <button className="text-sm text-gray-600 hover:text-gray-500">
-                    Settings
-                </button>
+                {onScheduleGames && (
+                    <button
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            onScheduleGames(id);
+                        }}
+                        className="text-sm text-green-600 hover:text-green-500"
+                    >
+                        Schedule Games
+                    </button>
+                )}
+                {onViewSchedule && (
+                    <button
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            onViewSchedule(id);
+                        }}
+                        className="text-sm text-purple-600 hover:text-purple-500"
+                    >
+                        View Schedule
+                    </button>
+                )}
             </div>
         </div>
     );
