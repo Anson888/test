@@ -21,6 +21,8 @@ export interface Team {
     playerCount: number;
     wins: number;
     losses: number;
+    orgId: string;
+    leagueId: string;
 }
 
 export interface Game {

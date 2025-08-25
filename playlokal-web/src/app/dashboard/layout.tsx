@@ -30,12 +30,8 @@ export default function DashboardLayout({
         { id: 'payments', label: 'Payments', icon: '💰', href: '/dashboard/payments' },
     ];
 
-    // Using hardcoded organization and league IDs for testing the schedule
-    const testOrgId = 'org1';  // This should match one of the organization IDs from mock data
-    const testLeagueId = 'l1'; // This should match one of the league IDs from mock data
     const teamManagerTabs = [
-        { id: 'teams', label: 'My Teams', icon: '⚡', href: '/dashboard/teams' },
-        { id: 'schedule', label: 'Schedule', icon: '📅', href: `/dashboard/schedule/${testOrgId}/${testLeagueId}` }
+        { id: 'teams', label: 'My Teams', icon: '⚡', href: '/dashboard/teams' }
     ];
 
     const tabs = [

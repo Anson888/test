@@ -39,20 +39,33 @@ export default function TeamPage({ params }: { params: Promise<{ teamId: string 
     return (
         <div className="bg-white shadow rounded-lg">
             <div className="px-4 py-5 sm:p-6">
-                <TeamDetails
-                    id={team.id}
-                    name={team.name}
-                    members={mockMembers}
-                    onBack={handleBack}
-                />
+                <div className="space-y-6">
+                    <TeamDetails
+                        id={team.id}
+                        name={team.name}
+                        members={mockMembers}
+                        onBack={handleBack}
+                    />
 
-                {/* TODO: Add team management features like:
-                    - Roster management
-                    - Game schedule
-                    - Team stats
-                    - Practice schedule
-                    - Team announcements
-                */}
+                    {/* Schedule Card */}
+                    <div className="bg-white border border-gray-200 rounded-lg shadow">
+                        <div className="p-6">
+                            <div className="flex justify-between items-center mb-4">
+                                <h3 className="text-lg font-medium text-gray-900">Team Schedule</h3>
+                                <button
+                                    onClick={() => router.push(`/dashboard/schedule/${team.orgId}/${team.leagueId}`)}
+                                    className="inline-flex items-center px-3 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700"
+                                >
+                                    View Full Schedule
+                                </button>
+                            </div>
+                            <div className="divide-y divide-gray-200">
+                                {/* We can show next 3 upcoming games here */}
+                                <p className="py-4 text-sm text-gray-500">No upcoming games scheduled</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     );
