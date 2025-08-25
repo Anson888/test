@@ -15,7 +15,7 @@ export default function TeamPage() {
     const team = initialTeams[leagueId as string]?.find(t => t.id === teamId) as Team;
 
     const handleBackToLeague = () => {
-        router.push(`/dashboard/organizations/${orgId}/leagues/${leagueId}`);
+        router.back();
     };
 
     return (
