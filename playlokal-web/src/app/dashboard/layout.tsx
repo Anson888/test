@@ -3,6 +3,7 @@
 import { useSession } from 'next-auth/react';
 import Link from 'next/link';
 import { usePathname, redirect } from 'next/navigation';
+import { useState } from 'react';
 
 export default function DashboardLayout({
     children,
@@ -17,7 +18,7 @@ export default function DashboardLayout({
     });
 
     const pathname = usePathname();
-    const userRole: 'team_manager' | 'organization_admin' | 'player' = 'organization_admin';  // I need to implement roles in the DB and API
+    const [userRole, setUserRole] = useState<'team_manager' | 'organization_admin' | 'player'>('organization_admin');  // I need to implement roles in the DB and API
 
     const commonTabs = [
         { id: 'overview', label: 'Overview', icon: '📊', href: '/dashboard' },
@@ -59,6 +60,7 @@ export default function DashboardLayout({
     const activeTab = getActiveTab(pathname);
 
     return (
+
         <div className="min-h-screen bg-gray-50">
             {/* Dashboard Header */}
             <div className="bg-white shadow">
@@ -69,6 +71,15 @@ export default function DashboardLayout({
                             Welcome back, {session?.user?.name}
                         </p>
                     </div>
+                    <button
+                        onClick={() => {
+                            const roles = ['organization_admin', 'team_manager', 'player'] as const;
+                            const currentIndex = roles.indexOf(userRole);
+                            setUserRole(roles[(currentIndex + 1) % roles.length]);
+                        }}
+                    >
+                        Switch Role (Current: {userRole})
+                    </button>
                 </div>
             </div>
 
