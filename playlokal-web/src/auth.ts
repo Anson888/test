@@ -23,7 +23,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
                 // logic to verify if the user exists
                 // user = await getUserFromDb(credentials.email, pwHash)
-                user = { id: credentials.email, email: credentials.email as string, name: 'test' };
+                user = { id: credentials.email, email: credentials.email as string, name: 'test', role: 'team_manager' };
 
                 if (!user) {
                     // No user found, so this is their first attempt to login
