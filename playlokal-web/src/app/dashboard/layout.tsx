@@ -17,7 +17,7 @@ export default function DashboardLayout({
     });
 
     const pathname = usePathname();
-    const userRole: 'team_manager' | 'organization_admin' = 'team_manager';  // I need to implement roles in the DB and API
+    const userRole: 'team_manager' | 'organization_admin' = 'organization_admin';  // I need to implement roles in the DB and API
 
     const commonTabs = [
         { id: 'overview', label: 'Overview', icon: '📊', href: '/dashboard' },
