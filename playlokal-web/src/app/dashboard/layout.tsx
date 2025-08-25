@@ -17,7 +17,7 @@ export default function DashboardLayout({
     });
 
     const pathname = usePathname();
-    const userRole: 'team_manager' | 'organization_admin' = 'organization_admin';  // I need to implement roles in the DB and API
+    const userRole: 'team_manager' | 'organization_admin' | 'player' = 'organization_admin';  // I need to implement roles in the DB and API
 
     const commonTabs = [
         { id: 'overview', label: 'Overview', icon: '📊', href: '/dashboard' },
@@ -30,13 +30,24 @@ export default function DashboardLayout({
         { id: 'payments', label: 'Payments', icon: '💰', href: '/dashboard/payments' },
     ];
 
+
     const teamManagerTabs = [
         { id: 'teams', label: 'My Teams', icon: '⚡', href: '/dashboard/teams' }
     ];
 
+    const playerTabs = [
+        ...teamManagerTabs,
+        { id: 'payments', label: 'Payments', icon: '💰', href: '/dashboard/payments' },
+        { id: 'registrations', label: 'Registrations', icon: '📝', href: '/dashboard/registrations' }
+    ];
+
     const tabs = [
         ...commonTabs,
-        ...(userRole === 'organization_admin' ? organizationAdminTabs : teamManagerTabs),
+        ...(userRole === 'organization_admin'
+            ? organizationAdminTabs
+            : userRole === 'player'
+                ? playerTabs
+                : teamManagerTabs),
     ];
 
     const getActiveTab = (path: string) => {
