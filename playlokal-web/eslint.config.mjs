@@ -14,6 +14,7 @@ const eslintConfig = [
   {
     rules: {
       quotes: ['warn', 'single', { avoidEscape: true }],
+      "no-unused-vars": ["warn", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }]
     }
   },
   {
