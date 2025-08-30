@@ -1,26 +1,47 @@
 'use client';
+import { signIn } from 'next-auth/react';
 import { useState, FormEvent } from 'react';
 
 export default function Register() {
   const [email, setEmail] = useState('');
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
-  const [phone, setPhone] = useState('');
+  const [phoneNumber, setPhoneNumber] = useState('');
   const [gender, setGender] = useState('');
-  const [birthday, setBirthday] = useState('');
+  const [dateOfBirth, setDateOfBirth] = useState('');
   const [address, setAddress] = useState('');
+  const [password, setPassword] = useState('');
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    console.log({
-      email,
-      firstName,
-      lastName,
-      phone,
-      gender,
-      birthday,
-      address,
-    });
+    try {
+      const res = await fetch('/api/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email,
+          firstName,
+          lastName,
+          phoneNumber,
+          gender,
+          dateOfBirth,
+          address,
+          password
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        // Show error to user (e.g., setError(data.error))
+        alert(data.error || 'Registration failed');
+      } else {
+        // Show success, redirect, etc.
+        alert('Account created!');
+        signIn('credentials', { email, password, redirect: true });
+        // Optionally: window.location.href = '/login';
+      }
+    } catch (err) {
+      alert('Network error');
+    }
   };
 
   return (
@@ -58,6 +79,25 @@ export default function Register() {
               required
               className='mt-1 appearance-none rounded-lg relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500'
               placeholder='you@example.com'
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor='email'
+              className='block text-sm font-medium text-gray-700'
+            >
+              Password
+            </label>
+            <input
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              id="password"
+              name="password"
+              type='password'
+              required
+              className='mt-1 appearance-none rounded-lg relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500'
+              placeholder='••••••••'
             />
           </div>
 
@@ -108,8 +148,8 @@ export default function Register() {
               Phone number
             </label>
             <input
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
+              value={phoneNumber}
+              onChange={(e) => setPhoneNumber(e.target.value)}
               id="phone"
               name="phone"
               type='tel'
@@ -191,10 +231,10 @@ export default function Register() {
               Date of Birth
             </label>
             <input
-              value={birthday}
+              value={dateOfBirth}
               name="Date of Birth"
               type='date'
-              onChange={(e) => setBirthday(e.target.value)}
+              onChange={(e) => setDateOfBirth(e.target.value)}
               required
               className='mt-1 appearance-none rounded-lg relative block w-35 px-3 py-2 border border-gray-300 text-gray-900 focus:outline-none focus:ring-blue-500 focus:border-blue-500'
             />

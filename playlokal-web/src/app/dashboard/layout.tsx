@@ -16,7 +16,6 @@ export default function DashboardLayout({
             redirect('/login');
         },
     });
-
     const pathname = usePathname();
     const [userRole, setUserRole] = useState<'team_manager' | 'organization_admin' | 'player'>('organization_admin');  // I need to implement roles in the DB and API
 
@@ -69,7 +68,7 @@ export default function DashboardLayout({
                     <div>
                         <h1 className="text-2xl font-semibold text-gray-900">Admin Dashboard</h1>
                         <p className="mt-1 text-sm text-gray-600">
-                            Welcome back, {session?.user?.name}
+                            Welcome back, {session?.user?.firstName}
                         </p>
                     </div>
                     <button

@@ -3,6 +3,8 @@ import NextAuth from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
 import GitHub from 'next-auth/providers/github';
 
+const baseUrl = process.env.NEXTAUTH_URL || 'http://localhost:3000';
+
 export const { handlers, signIn, signOut, auth } = NextAuth({
     providers: [GitHub,
         Credentials({
@@ -21,24 +23,55 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                 const pwHash = await argon2.hash(credentials.password);
                 console.log('Hashed Password:', pwHash);
 
-                // logic to verify if the user exists
-                // user = await getUserFromDb(credentials.email, pwHash)
-                user = { id: credentials.email, email: credentials.email as string, name: 'test', role: 'team_manager' };
-
+                const res = await fetch(`${baseUrl}/api/signIn`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: credentials.email, password: credentials.password }),
+                });
+                if (!res.ok) {
+                    return null;
+                }
+                const data = await res.json();
+                user = data.user;
                 if (!user) {
-                    // No user found, so this is their first attempt to login
-                    // Optionally, this is also the place you could do a user registration
                     throw new Error('Invalid credentials.');
                 }
-
-                // return user object with their profile data
-                return user;
+                return {
+                    id: user.id,
+                    email: user.email,
+                    name: user.firstName && user.lastName ? `${user.firstName} ${user.lastName}` : user.email,
+                    firstName: user.firstName,
+                    lastName: user.lastName,
+                    roles: user.roles,
+                };
             },
         })
     ],
     callbacks: {
+        async jwt({ token, user }) {
+            // On login, merge custom fields into token
+            if (user) {
+                token.id = user.id;
+                token.email = user.email;
+                token.firstName = user.firstName;
+                token.lastName = user.lastName;
+                token.roles = user.roles;
+            }
+            return token;
+        },
+        async session({ session, token }) {
+            // Merge custom fields into session.user
+            if (session.user) {
+                session.user.id = token.id as string;
+                session.user.email = token.email as string;
+                session.user.firstName = token.firstName as string;
+                session.user.lastName = token.lastName as string;
+                session.user.roles = token.roles as any;
+            }
+            return session;
+        },
         async redirect({ url, baseUrl }) {
-            return baseUrl; // always send to home page
+            return baseUrl + '/dashboard';
         },
     },
 })

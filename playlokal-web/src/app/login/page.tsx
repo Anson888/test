@@ -9,8 +9,7 @@ export default function Login() {
     const handleSubmit = async (e: FormEvent) => {
         e.preventDefault();
         // Handle login with email and password
-        console.log({ email, password });
-        await signIn('credentials', { email, password, redirect: false });
+        await signIn('credentials', { email, password, redirect: true });
     };
 
     useEffect(() => {
