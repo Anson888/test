@@ -3,7 +3,7 @@
 import { use } from 'react';
 import { useRouter } from 'next/navigation';
 import { notFound } from 'next/navigation';
-import { Team } from '@/constants/types';
+import { Team } from '@/types/types';
 import { initialTeams } from '@/constants/mockData';
 import TeamDetails from '@/components/dashboard/tabs/OrganizationsTab/TeamDetails';
 

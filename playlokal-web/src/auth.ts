@@ -37,7 +37,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         })
     ],
     callbacks: {
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         async redirect({ url, baseUrl }) {
             return baseUrl; // always send to home page
         },

@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { Team } from '@/constants/types';
+import { Team } from '@/types/types';
 import { initialTeams } from '@/constants/mockData';
 import TeamCard from '@/components/dashboard/tabs/OrganizationsTab/TeamCard';
 

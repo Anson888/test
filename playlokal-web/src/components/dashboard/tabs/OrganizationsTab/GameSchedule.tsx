@@ -1,4 +1,4 @@
-import { Game } from '@/constants/types';
+import { Game } from '@/types/types';
 
 interface GameScheduleProps {
     leagueId: string;

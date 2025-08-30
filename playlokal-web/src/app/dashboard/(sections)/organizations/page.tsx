@@ -1,7 +1,7 @@
 'use client';
 
 import { organizations } from '@/constants/data';
-import { Organization } from '@/constants/types';
+import { Organization } from '@/types/types';
 import OrganizationCard from '@/components/dashboard/tabs/OrganizationsTab/OrganizationCard';
 import { useRouter } from 'next/navigation';
 

@@ -2,7 +2,7 @@
 
 import { useParams, useRouter } from 'next/navigation';
 import { initialGames, initialLeagues } from '@/constants/mockData';
-import { Organization, League } from '@/constants/types';
+import { Organization, League } from '@/types/types';
 import { organizations } from '@/constants/data';
 import ScheduleGamesForm from '@/components/dashboard/tabs/OrganizationsTab/ScheduleGamesForm';
 import GameSchedule from '@/components/dashboard/tabs/OrganizationsTab/GameSchedule';

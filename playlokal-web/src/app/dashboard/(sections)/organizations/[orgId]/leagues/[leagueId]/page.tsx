@@ -1,7 +1,7 @@
 'use client';
 
 import { useParams, useRouter } from 'next/navigation';
-import { Organization, League, Team } from '@/constants/types';
+import { Organization, League, Team } from '@/types/types';
 import { organizations } from '@/constants/data';
 import { initialLeagues, initialTeams } from '@/constants/mockData';
 import TeamCard from '@/components/dashboard/tabs/OrganizationsTab/TeamCard';

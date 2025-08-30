@@ -1,4 +1,4 @@
-import { League, Team, Game } from './types';
+import { League, Team, Game } from '../types/types';
 
 export const initialLeagues: Record<string, League[]> = {
     'org1': [
