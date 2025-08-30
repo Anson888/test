@@ -43,7 +43,7 @@ export default function LeaguePage() {
                         Add Team
                     </button>
                 </div>
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 mb-8">
                     {leagueTeams.map((team: Team) => (
                         <TeamCard
                             key={team.id}
@@ -51,6 +51,36 @@ export default function LeaguePage() {
                             onSelect={handleTeamSelect}
                         />
                     ))}
+                </div>
+
+                {/* Seasons Section */}
+                <div className="mt-8">
+                    <h4 className="text-md font-semibold text-blue-700 mb-4">Seasons</h4>
+                    <div className="space-y-4">
+                        {/* Mock seasons data for this league */}
+                        {[{
+                            id: 's1',
+                            name: 'Summer 2025',
+                            startDate: '2025-06-01',
+                            endDate: '2025-08-31',
+                        }, {
+                            id: 's2',
+                            name: 'Winter 2025',
+                            startDate: '2025-09-01',
+                            endDate: '2025-12-15',
+                        }].map(season => (
+                            <div key={season.id} className="border rounded-lg p-4 flex justify-between items-center">
+                                <div>
+                                    <div className="font-medium text-gray-900">{season.name}</div>
+                                    <div className="text-sm text-gray-500">{season.startDate} - {season.endDate}</div>
+                                </div>
+                                <div className="flex space-x-4">
+                                    <a href={`/dashboard/seasons`} className="text-blue-600 hover:underline text-sm font-medium">Standings</a>
+                                    <a href={`/dashboard/schedule/${orgId}/${leagueId}`} className="text-blue-600 hover:underline text-sm font-medium">Schedule</a>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
                 </div>
             </div>
         </div>

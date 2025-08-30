@@ -65,6 +65,38 @@ export default function TeamPage({ params }: { params: Promise<{ teamId: string 
                             </div>
                         </div>
                     </div>
+
+                    {/* Seasons Participated Section */}
+                    <div className="mt-8">
+                        <h4 className="text-md font-semibold text-blue-700 mb-4">Seasons Participated</h4>
+                        <div className="space-y-4">
+                            {/* Mock seasons data for this team */}
+                            {[{
+                                id: 's1',
+                                name: 'Summer 2025',
+                                leagueId: team.leagueId,
+                                startDate: '2025-06-01',
+                                endDate: '2025-08-31',
+                            }, {
+                                id: 's2',
+                                name: 'Winter 2025',
+                                leagueId: team.leagueId,
+                                startDate: '2025-09-01',
+                                endDate: '2025-12-15',
+                            }].map(season => (
+                                <div key={season.id} className="border rounded-lg p-4 flex justify-between items-center">
+                                    <div>
+                                        <div className="font-medium text-gray-900">{season.name}</div>
+                                        <div className="text-sm text-gray-500">{season.startDate} - {season.endDate}</div>
+                                    </div>
+                                    <div className="flex space-x-4">
+                                        <a href={`/dashboard/seasons`} className="text-blue-600 hover:underline text-sm font-medium">Standings</a>
+                                        <a href={`/dashboard/schedule/${team.orgId}/${season.leagueId}`} className="text-blue-600 hover:underline text-sm font-medium">Schedule</a>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
