@@ -31,13 +31,10 @@ export default function Register() {
       });
       const data = await res.json();
       if (!res.ok) {
-        // Show error to user (e.g., setError(data.error))
         alert(data.error || 'Registration failed');
       } else {
-        // Show success, redirect, etc.
         alert('Account created!');
         signIn('credentials', { email, password, redirect: true });
-        // Optionally: window.location.href = '/login';
       }
     } catch (err) {
       alert('Network error');
