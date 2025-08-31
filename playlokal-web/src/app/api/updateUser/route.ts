@@ -1,12 +1,12 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 
 const EXTERNAL_API_BASE = process.env.API_BASE_URL || process.env.NEXT_PUBLIC_API_BASE_URL || '';
 const UPDATE_PATH = '/api/updateUser';
 
-export async function PATCH(req: Request, { params }: { params: { id: string } }) {
+export async function PATCH(req: NextRequest) {
     try {
         const data = await req.json();
-        const id = params.id;
+        const id = req.nextUrl.searchParams.get('id');
         const res = await fetch(`${EXTERNAL_API_BASE.replace(/\/$/, '')}${UPDATE_PATH}/${id}`, {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },

@@ -15,7 +15,7 @@ export default function AccountTab() {
 
     const handleSubmit = async () => {
         try {
-            const res = await fetch(`/api/updateUser/${session?.user?.id}`, {
+            const res = await fetch(`/api/updateUser?id=${session?.user?.id}`, {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -33,6 +33,7 @@ export default function AccountTab() {
                 setEditing(false);
             }
         } catch (err) {
+            console.log(err);
             alert('Network error');
         }
     };
