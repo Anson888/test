@@ -1,9 +1,9 @@
 interface OrganizationCardProps {
-    id: string;
+    id: number;
     name: string;
     leagueCount: number;
     memberCount: number;
-    onSelect: (id: string) => void;
+    onSelect: (id: number) => void;
 }
 
 export default function OrganizationCard({

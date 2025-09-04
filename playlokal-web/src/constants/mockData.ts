@@ -1,7 +1,7 @@
 import { League, Team, Game } from '../types/types';
 
 export const initialLeagues: Record<string, League[]> = {
-    'org1': [
+    1: [
         {
             id: 'l1',
             name: 'Summer Basketball League',
@@ -17,7 +17,7 @@ export const initialLeagues: Record<string, League[]> = {
             status: 'active'
         }
     ],
-    'org2': [
+    2: [
         {
             id: 'l3',
             name: 'Spring League',
@@ -30,15 +30,15 @@ export const initialLeagues: Record<string, League[]> = {
 
 export const initialTeams: Record<string, Team[]> = {
     'l1': [
-        { id: 't1', name: 'Dragons', playerCount: 12, wins: 3, losses: 1, orgId: 'org1', leagueId: 'l1' },
-        { id: 't2', name: 'Phoenix', playerCount: 12, wins: 2, losses: 2, orgId: 'org1', leagueId: 'l1' },
-        { id: 't3', name: 'Knights', playerCount: 12, wins: 2, losses: 2, orgId: 'org1', leagueId: 'l1' },
-        { id: 't4', name: 'Warriors', playerCount: 12, wins: 1, losses: 3, orgId: 'org1', leagueId: 'l1' }
+        { id: 't1', name: 'Dragons', playerCount: 12, wins: 3, losses: 1, orgId: 1, leagueId: 'l1' },
+        { id: 't2', name: 'Phoenix', playerCount: 12, wins: 2, losses: 2, orgId: 1, leagueId: 'l1' },
+        { id: 't3', name: 'Knights', playerCount: 12, wins: 2, losses: 2, orgId: 1, leagueId: 'l1' },
+        { id: 't4', name: 'Warriors', playerCount: 12, wins: 1, losses: 3, orgId: 1, leagueId: 'l1' }
     ],
     'l2': [
-        { id: 't5', name: 'Lions', playerCount: 12, wins: 3, losses: 0, orgId: 'org1', leagueId: 'l2' },
-        { id: 't6', name: 'Eagles', playerCount: 12, wins: 2, losses: 1, orgId: 'org1', leagueId: 'l2' },
-        { id: 't7', name: 'Hawks', playerCount: 12, wins: 1, losses: 2, orgId: 'org1', leagueId: 'l2' }
+        { id: 't5', name: 'Lions', playerCount: 12, wins: 3, losses: 0, orgId: 1, leagueId: 'l2' },
+        { id: 't6', name: 'Eagles', playerCount: 12, wins: 2, losses: 1, orgId: 1, leagueId: 'l2' },
+        { id: 't7', name: 'Hawks', playerCount: 12, wins: 1, losses: 2, orgId: 1, leagueId: 'l2' }
     ]
 };
 
