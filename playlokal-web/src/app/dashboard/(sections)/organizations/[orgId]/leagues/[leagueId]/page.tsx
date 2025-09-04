@@ -1,8 +1,7 @@
 'use client';
 
 import { useParams, useRouter } from 'next/navigation';
-import { Organization, League, Team } from '@/types/types';
-import { organizations } from '@/constants/data';
+import { League, Team } from '@/types/types';
 import { initialLeagues, initialTeams } from '@/constants/mockData';
 import TeamCard from '@/components/dashboard/tabs/OrganizationsTab/TeamCard';
 
@@ -11,7 +10,6 @@ export default function LeaguePage() {
     const router = useRouter();
     const { orgId, leagueId } = useParams();
 
-    const organization = organizations.find(org => org.id === orgId) as Organization;
     const league = initialLeagues[orgId as string]?.find(l => l.id === leagueId) as League;
     const leagueTeams = initialTeams[leagueId as string] || [];
 
