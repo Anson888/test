@@ -3,7 +3,6 @@
 import { useParams, useRouter } from 'next/navigation';
 import { initialGames, initialLeagues } from '@/constants/mockData';
 import { Organization, League } from '@/types/types';
-import { organizations } from '@/constants/data';
 import ScheduleGamesForm from '@/components/dashboard/tabs/OrganizationsTab/ScheduleGamesForm';
 import GameSchedule from '@/components/dashboard/tabs/OrganizationsTab/GameSchedule';
 import { useState } from 'react';
@@ -14,7 +13,6 @@ export default function SchedulePage() {
     const [isSchedulingGames, setIsSchedulingGames] = useState(false);
     const [isEditingGame, setIsEditingGame] = useState<string | null>(null);
 
-    const organization = organizations.find(org => org.id === orgId) as Organization;
     const league = initialLeagues[orgId as string]?.find(l => l.id === leagueId) as League;
     const games = initialGames[leagueId as string] || [];
 
