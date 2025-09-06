@@ -5,6 +5,7 @@ import { organizations } from '@/constants/data';
 import { Organization, League } from '@/types/types';
 import LeagueCard from '@/components/dashboard/tabs/OrganizationsTab/LeagueCard';
 import { initialLeagues } from '@/constants/mockData';
+import LeagueFormModal from '@/components/LeagueFormModal';
 
 export default function OrganizationPage() {
     const router = useRouter();
@@ -19,6 +20,7 @@ export default function OrganizationPage() {
         email: organization?.email,
     });
     const [editing, setEditing] = useState(false);
+    const [showLeagueModal, setShowLeagueModal] = useState(false);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setOrgInfo({ ...orgInfo, [e.target.name]: e.target.value });
@@ -121,6 +123,7 @@ export default function OrganizationPage() {
                         <h4 className="text-md font-medium text-gray-900">Leagues</h4>
                         <button
                             className="inline-flex items-center px-3 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700"
+                            onClick={() => setShowLeagueModal(true)}
                         >
                             <span className="mr-2">➕</span>
                             Create League
@@ -139,6 +142,7 @@ export default function OrganizationPage() {
                     </div>
                 </div>
             </div>
+            <LeagueFormModal show={showLeagueModal} onClose={() => setShowLeagueModal(false)} />
         </div>
     );
 }

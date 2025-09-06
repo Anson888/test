@@ -26,6 +26,7 @@ export default function DashboardLayout({
 
     const organizationAdminTabs = [
         { id: 'organizations', label: 'Organizations', icon: '🏢', href: '/dashboard/organizations' },
+        { id: 'leagues', label: 'Leagues', icon: '🏆', href: '/dashboard/leagues' }, // <-- Added Leagues tab
         { id: 'seasons', label: 'Seasons', icon: '📅', href: '/dashboard/seasons' },
         { id: 'registrations', label: 'Registrations', icon: '📝', href: '/dashboard/registrations' },
         { id: 'payments', label: 'Payments', icon: '💰', href: '/dashboard/payments' },

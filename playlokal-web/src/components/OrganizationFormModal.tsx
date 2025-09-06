@@ -18,10 +18,6 @@ const OrganizationFormModal: React.FC<OrganizationFormProps> = ({ show, onClose 
     };
 
     const addOrganization = async () => {
-        console.log("Organization Name:", form.name);
-        console.log("Address:", form.address);
-        console.log("Phone:", form.phone);
-        console.log("Email:", form.email);
         try {
             const res = await fetch(`/api/addOrganization`, {
                 method: 'POST',
@@ -38,7 +34,6 @@ const OrganizationFormModal: React.FC<OrganizationFormProps> = ({ show, onClose 
         } catch (error) {
             alert('Network Error');
         }
-        // You can add API call logic here later
     };
 
     const handleClose = () => {
