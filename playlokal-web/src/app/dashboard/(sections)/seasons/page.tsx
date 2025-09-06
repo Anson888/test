@@ -1,4 +1,7 @@
+"use client";
+import SeasonFormModal from '@/components/SeasonFormModal';
 import Link from 'next/link';
+import { useState } from 'react';
 
 // Mock data for demonstration
 const seasons = [
@@ -32,10 +35,20 @@ const seasons = [
 ];
 
 export default function SeasonsPage() {
+    const [showSeasonModal, setShowSeasonModal] = useState(false);
     return (
         <div className="bg-white shadow rounded-lg">
             <div className="px-4 py-5 sm:p-6">
-                <h3 className="text-lg font-medium text-gray-900 mb-6">Seasons</h3>
+                <div className="flex justify-between items-center mb-4 p-1">
+                    <h3 className="text-lg font-medium text-gray-900">Seasons</h3>
+                    <button
+                        onClick={() => setShowSeasonModal(true)}
+                        className="inline-flex items-center px-3 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700"
+                    >
+                        <span className="mr-2">➕</span>
+                        Add Season
+                    </button>
+                </div>
                 <div className="space-y-8">
                     {seasons.map((season) => (
                         <div key={season.id} className="border rounded-lg p-4">
@@ -77,6 +90,7 @@ export default function SeasonsPage() {
                     ))}
                 </div>
             </div>
+            <SeasonFormModal show={showSeasonModal} onClose={() => setShowSeasonModal(false)} />
         </div>
     );
 }
