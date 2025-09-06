@@ -5,27 +5,37 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 // Mock data for demonstration
-const leagues = [
+type LeagueStatus = "active" | "inactive" | "completed";
+
+interface League {
+    id: string;
+    name: string;
+    teamCount: number;
+    playerCount: number;
+    status: LeagueStatus;
+}
+
+const leagues: League[] = [
     {
         id: 'l1',
         name: 'Summer Basketball League',
         teamCount: 4,
         playerCount: 48,
-        status: 'active' as 'active',
+        status: 'active',
     },
     {
         id: 'l2',
         name: 'Winter Basketball League',
         teamCount: 3,
         playerCount: 36,
-        status: 'inactive' as 'inactive',
+        status: 'inactive',
     },
     {
         id: 'l3',
         name: 'Spring Soccer League',
         teamCount: 6,
         playerCount: 72,
-        status: 'completed' as 'completed',
+        status: 'completed',
     },
 ];
 
