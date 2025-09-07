@@ -4,11 +4,13 @@ import { useParams, useRouter } from 'next/navigation';
 import { Team } from '@/types/types';
 import { initialTeams } from '@/constants/mockData';
 import TeamCard from '@/components/dashboard/tabs/OrganizationsTab/TeamCard';
+import TeamFormModal from '@/components/TeamFormModal';
+import { useState } from 'react';
 
 export default function TeamsPage() {
     const router = useRouter();
     const { teamId } = useParams();
-
+    const [showTeamModal, setShowTeamModal] = useState(false);
     const teams = initialTeams["l1"];
     console.log(teams);
     const handleBack = () => {
@@ -34,6 +36,7 @@ export default function TeamsPage() {
                     </div>
                     <button
                         className="inline-flex items-center px-3 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700"
+                        onClick={() => setShowTeamModal(true)}
                     >
                         <span className="mr-2">➕</span>
                         Add Team
@@ -49,6 +52,7 @@ export default function TeamsPage() {
                     ))}
                 </div>
             </div>
+            <TeamFormModal show={showTeamModal} onClose={() => setShowTeamModal(false)} />
         </div>
     );
 }
