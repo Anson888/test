@@ -33,6 +33,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                 }
                 const data = await res.json();
                 user = data.user;
+                console.log('User from API:', user);
                 if (!user) {
                     throw new Error('Invalid credentials.');
                 }
@@ -43,6 +44,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                     firstName: user.firstName,
                     lastName: user.lastName,
                     roles: user.roles,
+                    organizations: user.organizations,
                 };
             },
         })
@@ -56,6 +58,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                 token.firstName = user.firstName;
                 token.lastName = user.lastName;
                 token.roles = user.roles;
+                token.organizations = user.organizations;
             }
             return token;
         },
@@ -67,6 +70,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                 session.user.firstName = token.firstName as string;
                 session.user.lastName = token.lastName as string;
                 session.user.roles = token.roles as any;
+                session.user.organizations = token.organizations as any;
             }
             return session;
         },

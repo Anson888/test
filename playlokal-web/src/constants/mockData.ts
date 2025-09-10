@@ -1,32 +1,32 @@
 import { League, Team, Game } from '../types/types';
 
-export const initialLeagues: Record<string, League[]> = {
-    1: [
-        {
-            id: 'l1',
-            name: 'Summer Basketball League',
-            teamCount: 4,
-            playerCount: 48,
-            status: 'active'
-        },
-        {
-            id: 'l2',
-            name: 'Winter Basketball League',
-            teamCount: 6,
-            playerCount: 72,
-            status: 'active'
-        }
-    ],
-    2: [
-        {
-            id: 'l3',
-            name: 'Spring League',
-            teamCount: 4,
-            playerCount: 48,
-            status: 'active'
-        }
-    ]
-};
+// export const initialLeagues: Record<string, League[]> = {
+//     1: [
+//         {
+//             id: 'l1',
+//             name: 'Summer Basketball League',
+//             teamCount: 4,
+//             playerCount: 48,
+//             status: 'active'
+//         },
+//         {
+//             id: 'l2',
+//             name: 'Winter Basketball League',
+//             teamCount: 6,
+//             playerCount: 72,
+//             status: 'active'
+//         }
+//     ],
+//     2: [
+//         {
+//             id: 'l3',
+//             name: 'Spring League',
+//             teamCount: 4,
+//             playerCount: 48,
+//             status: 'active'
+//         }
+//     ]
+// };
 
 export const initialTeams: Record<string, Team[]> = {
     'l1': [

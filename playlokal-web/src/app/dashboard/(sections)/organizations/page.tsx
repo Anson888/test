@@ -1,19 +1,19 @@
 'use client';
 
-import { organizations } from '@/constants/data';
 import OrganizationCard from '@/components/dashboard/tabs/OrganizationsTab/OrganizationCard';
 import OrganizationFormModal from '@/components/OrganizationFormModal';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { useSession } from 'next-auth/react';
 
 export default function OrganizationsPage() {
     const router = useRouter();
     const [showModal, setShowModal] = useState(false);
-
+    const { data: session, status } = useSession();
     const handleOrganizationSelect = (orgId: number) => {
         router.push(`/dashboard/organizations/${orgId}`);
     };
-
+    console.log("First organization in session:", session?.user);
     return (
         <div className="bg-white shadow rounded-lg">
             <div className="px-4 py-5 sm:p-6">
@@ -28,12 +28,16 @@ export default function OrganizationsPage() {
                     </button>
                 </div>
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                    {organizations.map(org => (
-                        <OrganizationCard
-                            key={org.id}
-                            {...org}
-                            onSelect={handleOrganizationSelect} />
-                    ))}
+                    {status === "loading" ? (
+                        <div>Loading...</div>
+                    ) : (
+                        (session?.user?.organizations ?? []).map(org => (
+                            <OrganizationCard
+                                key={org.Organizations.Id}
+                                {...org.Organizations}
+                                onSelect={handleOrganizationSelect} />
+                        ))
+                    )}
                 </div>
             </div>
             <OrganizationFormModal show={showModal} onClose={() => setShowModal(false)} />

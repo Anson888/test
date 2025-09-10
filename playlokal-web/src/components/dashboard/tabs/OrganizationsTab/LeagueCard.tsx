@@ -1,20 +1,17 @@
 interface LeagueCardProps {
-    id: string;
-    name: string;
-    teamCount: number;
-    playerCount: number;
-    status: 'active' | 'inactive' | 'completed';
+    Id: string;
+    Name: string;
+    OrganizationId: number;
+    //status: 'active' | 'inactive' | 'completed';
     onSelect: (id: string) => void;
     onScheduleGames?: (id: string) => void;
     onViewSchedule?: (id: string) => void;
 }
 
 export default function LeagueCard({
-    id,
-    name,
-    teamCount = 0,
-    playerCount = 0,
-    status = 'active',
+    Id: id,
+    Name,
+    OrganizationId,
     onSelect,
     onScheduleGames,
     onViewSchedule
@@ -35,13 +32,13 @@ export default function LeagueCard({
                         <span className="text-2xl">🏆</span>
                     </div>
                     <div>
-                        <h4 className="text-lg font-medium">{name}</h4>
-                        <p className="text-sm text-gray-500">{teamCount} teams • {playerCount} players</p>
+                        <h4 className="text-lg font-medium">{Name}</h4>
+                        {/* <p className="text-sm text-gray-500">{teamCount} teams • {playerCount} players</p> */}
                     </div>
                 </div>
-                <span className={`px-2 py-1 text-xs rounded-full ${statusColors[status]}`}>
+                {/* <span className={`px-2 py-1 text-xs rounded-full ${statusColors[status]}`}>
                     {status}
-                </span>
+                </span> */}
             </div>
             <div className="mt-4 flex space-x-3">
                 <button

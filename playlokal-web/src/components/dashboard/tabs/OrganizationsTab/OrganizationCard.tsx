@@ -1,21 +1,18 @@
 interface OrganizationCardProps {
-    id: number;
-    name: string;
-    leagueCount: number;
-    memberCount: number;
+    Id: number;
+    Name: string;
     onSelect: (id: number) => void;
 }
 
 export default function OrganizationCard({
-    id,
-    name,
-    leagueCount = 0,
-    memberCount = 0,
+    Id,
+    Name,
     onSelect
 }: OrganizationCardProps) {
+    console.log({ Id, Name });
     return (
         <div
-            onClick={() => onSelect(id)}
+            onClick={() => onSelect(Id)}
             className="border rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer"
         >
             <div className="flex items-center space-x-3">
@@ -23,8 +20,7 @@ export default function OrganizationCard({
                     <span className="text-2xl">🏢</span>
                 </div>
                 <div>
-                    <h4 className="text-lg font-medium">{name}</h4>
-                    <p className="text-sm text-gray-500">{leagueCount} leagues • {memberCount} members</p>
+                    <h4 className="text-lg font-medium">{Name}</h4>
                 </div>
             </div>
             <div className="mt-4 flex space-x-3">

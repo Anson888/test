@@ -1,21 +1,17 @@
 export interface Organization {
-    id: number;
-    name: string;
-    address: string;
-    phone: string;
-    email: string;
-    leagueCount: number;
-    teamCount: number;
-    memberCount: number;
-    status: 'active' | 'inactive';
+    Id: number;
+    Name: string;
+    Address: string;
+    Phone: string;
+    Email: string;
+    Status: 'active' | 'inactive';
 }
 
 export interface League {
-    id: string;
-    name: string;
-    teamCount: number;
-    playerCount: number;
-    status: 'active' | 'inactive';
+    Id: string;
+    Name: string;
+    OrganizationId: number;
+    // Status: 'active' | 'inactive';
 }
 
 export interface Team {

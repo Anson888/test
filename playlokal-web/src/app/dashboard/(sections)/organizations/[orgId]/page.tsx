@@ -1,26 +1,54 @@
 'use client';
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useParams, useRouter } from 'next/navigation';
 import { organizations } from '@/constants/data';
 import { Organization, League } from '@/types/types';
 import LeagueCard from '@/components/dashboard/tabs/OrganizationsTab/LeagueCard';
-import { initialLeagues } from '@/constants/mockData';
 import LeagueFormModal from '@/components/LeagueFormModal';
+import { useSession } from "next-auth/react";
 
 export default function OrganizationPage() {
     const router = useRouter();
     const { orgId } = useParams();
-
-    const organization = organizations.find(org => org.id === Number(orgId)) as Organization;
-    const orgLeagues = initialLeagues[orgId as string] || [];
+    const { data: session } = useSession();
+    console.log("Session data in org page:", session);
+    // Find the organization from session based on orgId
+    const sessionOrg = (session?.user?.organizations ?? []).find(org => String(org.Organizations.Id) === String(orgId))?.Organizations;
+    const [orgLeagues, setOrgLeagues] = useState<League[]>([]);
+    useEffect(() => {
+        async function fetchLeagues() {
+            if (!orgId) return;
+            try {
+                const res = await fetch(`/api/getLeagues?orgId=${orgId}`);
+                if (!res.ok) throw new Error('Failed to fetch leagues');
+                const data = await res.json();
+                console.log("Fetched leagues:", data);
+                setOrgLeagues(data);
+            } catch (error) {
+                console.error('Error fetching leagues:', error);
+            }
+        }
+        fetchLeagues();
+    }, [orgId]);
     const [orgInfo, setOrgInfo] = useState({
-        name: organization?.name,
-        address: organization?.address,
-        phone: organization?.phone, //normalize phone data type at some stage
-        email: organization?.email,
+        name: "",
+        address: "",
+        phone: "",
+        email: "",
     });
     const [editing, setEditing] = useState(false);
     const [showLeagueModal, setShowLeagueModal] = useState(false);
+
+    useEffect(() => {
+        if (sessionOrg) {
+            setOrgInfo({
+                name: sessionOrg.Name ?? "",
+                address: sessionOrg.Address ?? "",
+                phone: sessionOrg.Phone ?? "",
+                email: sessionOrg.Email ?? "",
+            });
+        }
+    }, [sessionOrg]);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setOrgInfo({ ...orgInfo, [e.target.name]: e.target.value });
@@ -132,11 +160,11 @@ export default function OrganizationPage() {
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                         {orgLeagues.map((league) => (
                             <LeagueCard
-                                key={league.id}
+                                key={league.Id}
                                 {...league}
                                 onSelect={handleLeagueSelect}
-                                onScheduleGames={() => handleScheduleGames(league.id)}
-                                onViewSchedule={() => handleViewSchedule(league.id)}
+                                onScheduleGames={() => handleScheduleGames(league.Id)}
+                                onViewSchedule={() => handleViewSchedule(league.Id)}
                             />
                         ))}
                     </div>
