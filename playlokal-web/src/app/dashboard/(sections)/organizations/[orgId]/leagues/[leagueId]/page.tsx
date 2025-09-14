@@ -2,7 +2,7 @@
 
 import { useParams, useRouter } from 'next/navigation';
 import { League, Team } from '@/types/types';
-import { initialLeagues, initialTeams } from '@/constants/mockData';
+import { initialTeams } from '@/constants/mockData';
 import TeamCard from '@/components/dashboard/tabs/OrganizationsTab/TeamCard';
 
 
@@ -10,7 +10,6 @@ export default function LeaguePage() {
     const router = useRouter();
     const { orgId, leagueId } = useParams();
 
-    const league = initialLeagues[orgId as string]?.find(l => l.id === leagueId) as League;
     const leagueTeams = initialTeams[leagueId as string] || [];
 
     const handleBackToOrganization = () => {
@@ -32,7 +31,7 @@ export default function LeaguePage() {
                         >
                             <span className="mr-1">←</span> Back
                         </button>
-                        <h3 className="text-lg font-medium text-gray-900">{league?.name}</h3>
+                        <h3 className="text-lg font-medium text-gray-900">TEMPORARY LEAGUE NAME</h3>
                     </div>
                     <button
                         className="inline-flex items-center px-3 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700"

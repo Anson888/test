@@ -1,7 +1,7 @@
 'use client';
 
 import { useParams, useRouter } from 'next/navigation';
-import { initialGames, initialLeagues } from '@/constants/mockData';
+import { initialGames } from '@/constants/mockData';
 import { Organization, League } from '@/types/types';
 import ScheduleGamesForm from '@/components/dashboard/tabs/OrganizationsTab/ScheduleGamesForm';
 import GameSchedule from '@/components/dashboard/tabs/OrganizationsTab/GameSchedule';
@@ -13,7 +13,6 @@ export default function SchedulePage() {
     const [isSchedulingGames, setIsSchedulingGames] = useState(false);
     const [isEditingGame, setIsEditingGame] = useState<string | null>(null);
 
-    const league = initialLeagues[orgId as string]?.find(l => l.id === leagueId) as League;
     const games = initialGames[leagueId as string] || [];
 
     const handleBackToLeague = () => {
@@ -42,7 +41,7 @@ export default function SchedulePage() {
                             <span className="mr-1">←</span> Back
                         </button>
                         <h3 className="text-lg font-medium text-gray-900">
-                            {league?.name} Schedule
+                            TEMPORARY LEAGUE NAME Schedule
                         </h3>
                     </div>
                     <button

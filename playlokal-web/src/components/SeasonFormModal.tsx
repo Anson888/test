@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { initialLeagues } from '@/constants/mockData';
 
 interface SeasonFormProps {
     show: boolean;
@@ -54,7 +53,7 @@ const SeasonFormModal: React.FC<SeasonFormProps> = ({ show, onClose }) => {
     if (!show) return null;
 
     // Flatten all leagues for dropdown
-    const allLeagues = Object.values(initialLeagues).flat();
+    const allLeagues: any[] = []; // Replace with actual data fetching logic
 
     return (
         <div className="fixed inset-0 flex items-center justify-center z-50 bg-transparent">
