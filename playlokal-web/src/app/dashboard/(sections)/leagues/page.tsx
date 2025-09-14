@@ -1,41 +1,19 @@
 'use client';
 import LeagueCard from '@/components/dashboard/tabs/OrganizationsTab/LeagueCard';
 import LeagueFormModal from '@/components/LeagueFormModal';
+import { League } from '@/types/types';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 // Mock data for demonstration
 type LeagueStatus = "active" | "inactive" | "completed";
 
-interface League {
-    id: string;
-    name: string;
-    teamCount: number;
-    playerCount: number;
-    status: LeagueStatus;
-}
 
 const leagues: League[] = [
     {
-        id: 'l1',
-        name: 'Summer Basketball League',
-        teamCount: 4,
-        playerCount: 48,
-        status: 'active',
-    },
-    {
-        id: 'l2',
-        name: 'Winter Basketball League',
-        teamCount: 3,
-        playerCount: 36,
-        status: 'inactive',
-    },
-    {
-        id: 'l3',
-        name: 'Spring Soccer League',
-        teamCount: 6,
-        playerCount: 72,
-        status: 'completed',
+        Id: 'l1',
+        Name: 'Summer Basketball League',
+        OrganizationId: 1,
     },
 ];
 
@@ -67,7 +45,7 @@ export default function LeaguesPage() {
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {leagues.map((league) => (
                     <LeagueCard
-                        key={league.id}
+                        key={league.Id}
                         {...league}
                         onSelect={handleSelect}
                         onViewSchedule={handleViewSchedule}
